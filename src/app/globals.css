@@ -1,0 +1,453 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Bricolage Grotesque", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", "Fraunces", ui-serif, Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-grotesque: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-fraunces: "Fraunces", ui-serif, Georgia, serif;
+
+  /* Palette warm butcher — enrichie d'accents vibrants */
+  --color-bone: #FAF6EE;
+  --color-bone-2: #F5EFE3;
+  --color-bone-3: #EDE5D3;
+  --color-cream: #FFFDF8;
+  --color-ink: #1C1612;
+  --color-ink-soft: #2A1F18;
+  --color-stone: #6B5F52;
+  --color-stone-warm: #8B7E6E;
+  --color-stone-muted: #B5A99A;
+
+  --color-oxblood: #962B30;
+  --color-oxblood-deep: #6E1F23;
+  --color-oxblood-light: #C24850;
+  --color-copper: #B87333;
+  --color-copper-light: #D49356;
+  --color-amber: #E0A95F;
+  --color-olive: #556B2F;
+  --color-olive-light: #7A9444;
+  --color-emerald: #2F7D5C;
+  --color-plum: #785186;
+  --color-plum-light: #9D74AD;
+  --color-azure: #3B6AA0;
+  --color-rose: #C56F7B;
+}
+
+html, body {
+  background: var(--color-bone);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11", "kern", "calt";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  /* Taille de base bumped : 16px de base (mobile) → 17px desktop pour confort lecture */
+  font-size: 16px;
+  line-height: 1.5;
+}
+@media (min-width: 768px) {
+  html, body { font-size: 17px; }
+}
+
+button { -webkit-tap-highlight-color: transparent; }
+
+input, textarea {
+  font-family: inherit;
+  font-size: 16px;
+}
+
+/* ============================================================================
+   DESIGN TOKENS
+   ============================================================================ */
+
+:root {
+  --shadow-hairline: 0 0 0 0.5px rgba(28,22,18,0.05);
+  --shadow-soft: 0 1px 2px rgba(28,22,18,0.04), 0 0 0 0.5px rgba(28,22,18,0.04);
+  --shadow-raised: 0 1px 2px rgba(28,22,18,0.05), 0 8px 24px -10px rgba(28,22,18,0.10);
+  --shadow-elevated: 0 1px 2px rgba(28,22,18,0.06), 0 16px 40px -12px rgba(28,22,18,0.18);
+  --shadow-deep: 0 24px 60px -16px rgba(28,22,18,0.32);
+  --shadow-ink-cta: 0 10px 30px -10px rgba(28,22,18,0.45), inset 0 0.5px 0 rgba(255,255,255,0.18);
+  --shadow-ox-cta: 0 12px 32px -10px rgba(150,43,48,0.55), inset 0 0.5px 0 rgba(255,255,255,0.22);
+  --shadow-copper-cta: 0 12px 32px -10px rgba(184,115,51,0.55), inset 0 0.5px 0 rgba(255,255,255,0.22);
+
+  --hairline: rgba(28,22,18,0.08);
+  --hairline-soft: rgba(28,22,18,0.05);
+  --hairline-strong: rgba(28,22,18,0.14);
+
+  /* Gradients vibrants pour surfaces hero & accents */
+  --gradient-warm: linear-gradient(135deg, #962B30 0%, #B87333 100%);
+  --gradient-sunset: linear-gradient(135deg, #962B30 0%, #C24850 50%, #E0A95F 100%);
+  --gradient-fire: radial-gradient(circle at 30% 20%, #B87333 0%, #962B30 50%, #6E1F23 100%);
+  --gradient-ink: linear-gradient(180deg, #2A1F18 0%, #1C1612 100%);
+  --gradient-cream: linear-gradient(180deg, #FFFDF8 0%, #FAF6EE 100%);
+  --gradient-paper: linear-gradient(135deg, #F5EFE3 0%, #EDE5D3 100%);
+}
+
+/* === Composants — placés dans le layer Tailwind 'components'
+   pour que les utility classes (pl-11, py-3, etc.) puissent les surcharger. === */
+@layer components {
+  /* === Surfaces === */
+  .surface {
+    background: white;
+    border-radius: 18px;
+    box-shadow: var(--shadow-soft);
+  }
+  .surface-raised {
+    background: white;
+    border-radius: 20px;
+    box-shadow: var(--shadow-raised);
+  }
+  .surface-paper {
+    background: var(--gradient-paper);
+    border-radius: 18px;
+    box-shadow: inset 0 0 0 0.5px var(--hairline);
+  }
+  .surface-cream {
+    background: var(--gradient-cream);
+    border-radius: 20px;
+    box-shadow: var(--shadow-soft);
+  }
+  .surface-hero {
+    background: var(--gradient-ink);
+    color: var(--color-bone-2);
+    border-radius: 28px;
+    box-shadow: var(--shadow-deep);
+  }
+  .surface-hero-warm {
+    background: var(--gradient-fire);
+    color: var(--color-bone-2);
+    border-radius: 28px;
+    box-shadow: 0 30px 70px -20px rgba(150,43,48,0.55);
+  }
+
+  /* === Typo helpers === */
+  .eyebrow {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--color-stone-warm);
+    font-family: var(--font-grotesque);
+  }
+  .eyebrow-ink {
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--color-ink);
+    font-family: var(--font-grotesque);
+  }
+  .display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    font-weight: 400;
+  }
+  .display-italic {
+    font-family: var(--font-display);
+    font-style: italic;
+    letter-spacing: -0.015em;
+    font-weight: 400;
+  }
+  .serif-fraunces {
+    font-family: var(--font-fraunces);
+    font-feature-settings: "ss01";
+    letter-spacing: -0.02em;
+  }
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  /* === Hairlines === */
+  .hairline { background: var(--hairline); height: 1px; width: 100%; }
+  .hairline-v { background: var(--hairline); width: 1px; align-self: stretch; }
+
+  /* === Boutons === */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 48px;
+    padding-block: 0;
+    padding-inline: 22px;
+    border-radius: 14px;
+    background: var(--color-ink);
+    color: var(--color-bone-2);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    box-shadow: var(--shadow-ink-cta);
+    transition: opacity 0.12s ease, transform 0.12s ease;
+  }
+  .btn-primary:active { transform: scale(0.97); opacity: 0.94; }
+  .btn-primary:disabled { opacity: 0.5; pointer-events: none; }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding-block: 0;
+    padding-inline: 18px;
+    border-radius: 14px;
+    background: white;
+    color: var(--color-ink);
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: var(--shadow-soft);
+    transition: opacity 0.12s ease, transform 0.12s ease;
+  }
+  .btn-secondary:active { transform: scale(0.97); opacity: 0.94; }
+
+  .btn-warm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 48px;
+    padding-block: 0;
+    padding-inline: 22px;
+    border-radius: 14px;
+    background: var(--gradient-warm);
+    color: var(--color-bone-2);
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: var(--shadow-ox-cta);
+    transition: opacity 0.12s ease, transform 0.12s ease;
+  }
+  .btn-warm:active { transform: scale(0.97); opacity: 0.94; }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    padding-block: 0;
+    padding-inline: 14px;
+    border-radius: 12px;
+    background: rgba(28,22,18,0.05);
+    color: var(--color-ink);
+    font-size: 13px;
+    font-weight: 500;
+    transition: background-color 0.12s ease;
+  }
+  .btn-ghost:hover { background: rgba(28,22,18,0.08); }
+
+  /* === Inputs ===
+     padding-left/right en propriétés séparées pour que pl-* / pr-* de Tailwind
+     puissent les surcharger sans conflit avec un shorthand. */
+  .input {
+    width: 100%;
+    height: 52px;
+    padding-top: 0;
+    padding-right: 16px;
+    padding-bottom: 0;
+    padding-left: 16px;
+    border-radius: 14px;
+    background: white;
+    border: 1px solid var(--hairline);
+    font-size: 15.5px;
+    color: var(--color-ink);
+    outline: none;
+    transition: border-color 0.12s ease, box-shadow 0.12s ease;
+  }
+  .input:focus {
+    border-color: var(--color-ink);
+    box-shadow: 0 0 0 3px rgba(28,22,18,0.06);
+  }
+
+  /* === Badges & pills === */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* === KPI === */
+  .kpi {
+    background: white;
+    border-radius: 24px;
+    padding: 20px 20px 18px;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi-vibrant {
+    border-radius: 24px;
+    padding: 22px 22px 20px;
+    position: relative;
+    overflow: hidden;
+    color: white;
+    box-shadow: 0 12px 32px -10px rgba(28,22,18,0.28);
+  }
+  .kpi-eyebrow {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--color-stone-warm);
+    font-family: var(--font-grotesque);
+  }
+  .kpi-value {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+    margin-top: 10px;
+    line-height: 1;
+  }
+  .kpi-sub {
+    font-size: 12.5px;
+    color: var(--color-stone-warm);
+    margin-top: 8px;
+  }
+  .kpi-accent {
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+  }
+}
+
+/* === Dialog (style iOS récent) === */
+@keyframes dialog-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dialog-card-in {
+  0% { opacity: 0; transform: scale(0.92) translateY(6px); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.dialog-backdrop {
+  background: rgba(28,22,18,0.42);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
+  animation: dialog-backdrop-in 0.22s ease-out both;
+}
+.dialog-card {
+  background: rgba(252,250,246,0.78);
+  -webkit-backdrop-filter: saturate(220%) blur(40px);
+  backdrop-filter: saturate(220%) blur(40px);
+  border-radius: 26px;
+  border: 0.5px solid rgba(255,255,255,0.6);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255,255,255,0.55),
+    0 1px 2px rgba(28,22,18,0.06),
+    0 24px 60px -12px rgba(28,22,18,0.32),
+    0 12px 32px -8px rgba(28,22,18,0.18);
+  animation: dialog-card-in 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.dialog-btn-primary {
+  width: 100%;
+  height: 48px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border-radius: 14px;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+.dialog-btn-primary:active { transform: scale(0.97); opacity: 0.92; }
+.dialog-btn-secondary {
+  width: 100%;
+  height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  border-radius: 14px;
+  background: rgba(28,22,18,0.05);
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+.dialog-btn-secondary:active {
+  transform: scale(0.97);
+  background: rgba(28,22,18,0.09);
+}
+
+/* ============================================================================
+   ANIMATIONS — restaurées
+   ============================================================================ */
+@keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slide-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes scale-in { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+@keyframes check-pop { 0% { transform: scale(0); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+
+/* Cloche notifications : ondulation + secousse à l'arrivée d'une notif */
+@keyframes bell-ping {
+  0%   { box-shadow: 0 0 0 0 currentColor; opacity: 0.7; }
+  80%  { box-shadow: 0 0 0 14px transparent; opacity: 0; }
+  100% { box-shadow: 0 0 0 14px transparent; opacity: 0; }
+}
+@keyframes bell-shake {
+  0%, 100% { transform: rotate(0deg); }
+  15%      { transform: rotate(-12deg); }
+  30%      { transform: rotate(10deg); }
+  45%      { transform: rotate(-8deg); }
+  60%      { transform: rotate(6deg); }
+  75%      { transform: rotate(-3deg); }
+}
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.4; transform: scale(0.85); }
+}
+
+.animate-fade-up { animation: fade-up 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-fade-in { animation: fade-in 0.2s ease-out both; }
+.animate-slide-up { animation: slide-up 0.32s cubic-bezier(0.32, 0.72, 0, 1) both; }
+.animate-scale-in { animation: scale-in 0.22s ease-out both; }
+.animate-check-pop { animation: check-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.animate-bell-ping { animation: bell-ping 1.4s cubic-bezier(0, 0, 0.2, 1) 0s 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up, .animate-fade-in, .animate-slide-up, .animate-scale-in, .animate-check-pop,
+  .animate-bell-ping,
+  .dialog-backdrop, .dialog-card { animation-duration: 0.01ms !important; }
+}
+
+/* === Scroll === */
+.scroll-hide::-webkit-scrollbar { display: none; }
+.scroll-hide { scrollbar-width: none; }
+
+/* === Pulse ring (utilisé pour signaler les tickets "en attente") === */
+@keyframes ticket-pulse-ring {
+  0%   { transform: scale(0.85); opacity: 0.55; }
+  70%  { transform: scale(1.9);  opacity: 0; }
+  100% { transform: scale(0.85); opacity: 0; }
+}
+.ticket-pulse-ring { animation: ticket-pulse-ring 1.8s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .ticket-pulse-ring { animation: none !important; }
+}
+
+/* === Skeleton === */
+@keyframes skeleton-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, rgba(28,22,18,0.05) 25%, rgba(28,22,18,0.10) 50%, rgba(28,22,18,0.05) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+/* === Texture papier === */
+.paper-grain {
+  background-image:
+    radial-gradient(circle at 25% 30%, rgba(255,255,255,0.04) 1px, transparent 1.5px),
+    radial-gradient(circle at 75% 70%, rgba(255,255,255,0.03) 1px, transparent 1.5px);
+  background-size: 22px 22px, 28px 28px;
+}
+
+/* === Mesh gradient pour hero === */
+.mesh-warm {
+  background:
+    radial-gradient(at 20% 20%, rgba(184,115,51,0.45) 0px, transparent 50%),
+    radial-gradient(at 85% 30%, rgba(150,43,48,0.55) 0px, transparent 50%),
+    radial-gradient(at 75% 85%, rgba(110,31,35,0.65) 0px, transparent 50%),
+    radial-gradient(at 15% 90%, rgba(184,115,51,0.30) 0px, transparent 50%),
+    var(--color-ink);
+}

@@ -1,0 +1,16 @@
+{
+  "name": "NOQTA POS — Boucherie",
+  "short_name": "NOQTA POS",
+  "description": "Caisse mobile pour la boucherie",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#1C1612",
+  "background_color": "#FAF6EE",
+  "lang": "fr",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
